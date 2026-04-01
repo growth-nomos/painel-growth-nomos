@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Painel Growth — Nomos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"/>
+<style>
+  :root {
+    --pg-lime: #C8E05B;
+    --pg-dark: #021e19;
+    --pg-offwhite: #f4ece6;
+    --pg-grey: #7a8c7e;
+    --pg-grey-light: #1e3530;
+    --pg-border: rgba(255,255,255,0.08);
+    --pg-bg: #010f0d;
+    --pg-surface: #051a16;
+    --pg-surface2: #07221d;
+    --pg-text: #e8f0e9;
+    --pg-radius: 10px;
+    --pg-font-head: 'Syne', sans-serif;
+    --pg-font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--pg-font-body);
+    background: var(--pg-bg);
+    color: var(--pg-text);
+    min-height: 100vh;
+  }
+
+  .pg-app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .pg-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    height: 56px;
+    background: var(--pg-surface);
+    border-bottom: 1px solid var(--pg-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .pg-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pg-logo-mark {
+    width: 28px;
+    height: 28px;
+    background: var(--pg-lime);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pg-logo-mark svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .pg-logo-mark svg path,
+  .pg-logo-mark svg circle {
+    fill: var(--pg-bg);
+  }
+
+  .pg-logo-text {
+    font-family: var(--pg-font-head);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--pg-text);
+    letter-spacing: 0.01em;
+  }
+
+  .pg-logo-text span {
+    color: var(--pg-lime);
+  }
+
+  .pg-header-badge {
+    font-family: var(--pg-font-body);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--pg-bg);
+    background: var(--pg-lime);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+
+  /* MAIN */
+  .pg-main {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    flex: 1;
+    gap: 0;
+  }
+
+  /* LEFT PANEL */
+  .pg-panel-left {
+    padding: 24px 20px;
+    border-right: 1px solid var(--pg-border);
+    background: var(--pg-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow-y: auto;
+    max-height: calc(100vh - 56px);
+  }
+
+  .pg-section-title {
+    font-family: var(--pg-font-head);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--pg-grey);
+    margin-bottom: 10px;
+  }
+
+  /* CHIPS */
+  .pg-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .pg-chip {
+    font-family: var(--pg-font-body);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1.5px solid var(--pg-border);
+    background: transparent;
+    color: var(--pg-text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pg-chip:hover {
+    border-color: rgba(255,255,255,0.3);
+  }
+
+  .pg-chip.active {
+    background: var(--pg-lime);
+    color: var(--pg-bg);
+    border-color: var(--pg-lime);
+  }
+
+  /* CAMPAIGN TAGS */
+  .pg-select-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .pg-select-wrapper {
+    position: relative;
+  }
+
+  .pg-campaign-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+  }
+
+  .tag-nomos    { background: rgba(200,224,91,0.15); color: var(--pg-lime); }
+  .tag-artemis  { background: rgba(147,112,219,0.2); color: #c9aff5; }
+  .tag-externa  { background: rgba(99,179,237,0.15); color: #90cdf4; }
+
+  /* FORM */
+  .pg-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .pg-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .pg-form-grid .pg-form-group {
+    margin-bottom: 0;
+  }
+
+  .pg-form-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--pg-grey);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  select, textarea, input[type="text"] {
+    font-family: var(--pg-font-body);
+    font-size: 13px;
+    color: var(--pg-text);
+    background: var(--pg-surface2);
+    border: 1.5px solid var(--pg-border);
+    border-radius: var(--pg-radius);
+    padding: 8px 10px;
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+
+  select option {
+    background: var(--pg-surface2);
+    color: var(--pg-text);
+  }
+
+  select option.opt-divider {
+    color: var(--pg-grey);
+    font-size: 10px;
+    font-style: italic;
+  }
+
+  select:focus, textarea:focus, input[type="text"]:focus {
+    border-color: var(--pg-lime);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.5;
+  }
+
+  /* BUTTONS */
+  .pg-btn {
+    font-family: var(--pg-font-head);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: var(--pg-radius);
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.01em;
+  }
+
+  .pg-btn-arrow {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .pg-btn-default {
+    background: var(--pg-lime);
+    color: var(--pg-bg);
+  }
+
+  .pg-btn-default:hover {
+    background: #b8d04a;
+  }
+
+  .pg-btn-campaign {
+    background: var(--pg-lime);
+    color: var(--pg-bg);
+    opacity: 0.85;
+    margin-bottom: 6px;
+  }
+
+  .pg-btn-campaign:hover {
+    opacity: 1;
+  }
+
+  .pg-btn-miro {
+    background: var(--pg-surface2);
+    color: var(--pg-text);
+    border: 1.5px solid var(--pg-border);
+    margin-bottom: 6px;
+  }
+
+  .pg-btn-miro:hover {
+    border-color: rgba(255,255,255,0.3);
+  }
+
+  .pg-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .pg-btn-hint {
+    font-size: 11px;
+    color: var(--pg-grey);
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  .pg-divider {
+    height: 1px;
+    background: var(--pg-border);
+    margin: 18px 0;
+  }
+
+  /* RIGHT PANEL */
+  .pg-panel-right {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 56px);
+    overflow: hidden;
+  }
+
+  .pg-output-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--pg-border);
+    background: var(--pg-surface);
+    flex-shrink: 0;
+  }
+
+  .pg-output-title {
+    font-family: var(--pg-font-head);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pg-text);
+  }
+
+  .pg-output-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--pg-grey);
+  }
+
+  .pg-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pg-grey-light);
+    transition: background 0.3s;
+  }
+
+  .pg-status-dot.loading {
+    background: var(--pg-lime);
+    animation: pulse 1s infinite;
+  }
+
+  .pg-status-dot.done {
+    background: var(--pg-lime);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .pg-output-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 32px;
+    background: var(--pg-bg);
+  }
+
+  .pg-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 300px;
+    gap: 12px;
+    color: var(--pg-grey);
+    text-align: center;
+  }
+
+  .pg-empty-icon {
+    opacity: 0.3;
+  }
+
+  .pg-empty-state p {
+    font-size: 13px;
+    max-width: 260px;
+    line-height: 1.6;
+  }
+
+  /* OUTPUT CONTENT */
+  .pg-output-content {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--pg-text);
+    white-space: pre-wrap;
+    font-family: var(--pg-font-body);
+  }
+
+  .pg-output-content h2 {
+    font-family: var(--pg-font-head);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 24px 0 8px;
+    color: var(--pg-lime);
+  }
+
+  .pg-output-content h3 {
+    font-family: var(--pg-font-head);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 18px 0 6px;
+    color: var(--pg-lime);
+  }
+
+  .pg-output-content strong {
+    font-weight: 600;
+    color: var(--pg-lime);
+  }
+
+  .pg-output-content p {
+    margin-bottom: 10px;
+  }
+
+  .pg-output-content ul, .pg-output-content ol {
+    padding-left: 18px;
+    margin-bottom: 10px;
+  }
+
+  .pg-output-content li {
+    margin-bottom: 4px;
+  }
+
+  .pg-output-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px;
+    border-top: 1px solid var(--pg-border);
+    background: var(--pg-surface);
+    flex-shrink: 0;
+  }
+
+  .pg-copy-btn {
+    font-family: var(--pg-font-body);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--pg-border);
+    background: transparent;
+    color: var(--pg-text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pg-copy-btn:hover {
+    border-color: var(--pg-lime);
+    color: var(--pg-lime);
+  }
+
+  .pg-meta-info {
+    font-size: 11px;
+    color: var(--pg-grey);
+  }
+
+  /* STREAMING CURSOR */
+  .pg-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 14px;
+    background: var(--pg-lime);
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 0.8s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* ERROR */
+  .pg-error {
+    background: rgba(192,57,43,0.15);
+    border: 1.5px solid rgba(192,57,43,0.4);
+    border-radius: var(--pg-radius);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #e07b6e;
+    line-height: 1.5;
+  }
+
+  /* PRODUTO INDICATOR */
+  #produto-indicator {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-top: 6px;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+<div class="pg-app">
+  <header class="pg-header">
+    <div class="pg-logo">
+      <div class="pg-logo-mark">
+        <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 14L7.5 7L11 11L13.5 8L16 14H3Z" fill="var(--pg-dark)"/>
+          <circle cx="13.5" cy="5" r="2" fill="var(--pg-dark)"/>
+        </svg>
+      </div>
+      <span class="pg-logo-text">Nomos <span>Growth</span></span>
+    </div>
+    <div class="pg-header-badge">Painel Growth</div>
+  </header>
+
+  <main class="pg-main">
+    <!-- LEFT -->
+    <div class="pg-panel-left">
+      <div>
+        <div class="pg-section-title">Tipo de entrega</div>
+        <div class="pg-chips" id="chips">
+          <button class="pg-chip active" data-value="Copy / anúncio">Copy / anúncio</button>
+          <button class="pg-chip" data-value="Roteiro de vídeo">Roteiro de vídeo</button>
+          <button class="pg-chip" data-value="E-mail">E-mail</button>
+          <button class="pg-chip" data-value="WhatsApp">WhatsApp</button>
+          <button class="pg-chip" data-value="Estratégia">Estratégia</button>
+          <button class="pg-chip" data-value="Régua">Régua</button>
+          <button class="pg-chip" data-value="Texto de landing page">Landing page</button>
+          <button class="pg-chip" data-value="Post para feed Instagram">Post feed</button>
+          <button class="pg-chip" data-value="Stories Instagram">Stories</button>
+          <button class="pg-chip" data-value="Estratégia de evento">Estratégia evento</button>
+          <button class="pg-chip" data-value="Ativação e marca">Ativação e marca</button>
+        </div>
+      </div>
+
+      <div class="pg-form-grid">
+        <div class="pg-form-group">
+          <label class="pg-form-label">Produto / Campanha</label>
+          <select id="produto" onchange="updateIndicator()">
+            <optgroup label="── Nomos Produtos ──">
+              <option value="">— Nenhum / Livre —</option>
+            <option value="TradeNews">TradeNews</option>
+              <option value="Nomos+">Nomos+</option>
+              <option value="Bolsa ao Vivo">Bolsa ao Vivo</option>
+              <option value="Follow Trade">Follow Trade</option>
+              <option value="SOS Trader">SOS Trader</option>
+                  <option value="NMS Research">NMS Research</option>
+                </optgroup>
+            <optgroup label="── Campanhas Externas ──">
+              <option value="Projeto Artemis — Bruna Allemann">Projeto Artemis</option>
+            </optgroup>
+          </select>
+          <span id="produto-indicator" class="tag-nomos">Nomos</span>
+        </div>
+        <div class="pg-form-group">
+          <label class="pg-form-label">Público-alvo</label>
+          <select id="publico">
+            <option value="trader iniciante">Trader iniciante</option>
+            <option value="trader frustrado">Trader frustrado</option>
+            <option value="trader operacional">Trader operacional</option>
+            <option value="investidor de alta renda">Alta renda</option>
+            <option value="investidor conservador">Conservador</option>
+            <option value="lead com interesse em geopolítica e macro">Macro / Geopolítica</option>
+            <option value="lead frio">Lead frio</option>
+            <option value="base inativa">Base inativa</option>
+            <option value="cliente Black Ops (trader com mais de 10.000 minicontratos/mês, opera todos os dias em grandes volumes, alto patrimônio)">Black Ops</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pg-form-group">
+        <label class="pg-form-label">Objetivo</label>
+        <select id="objetivo" onchange="updateAgentBadge()">
+          <option value="">— Selecione —</option>
+          <option value="Reativação de conta">Reativação de conta</option>
+          <option value="Rentabilização da base">Rentabilização da base</option>
+          <option value="Ativação de conta">Ativação de conta</option>
+          <option value="Abertura de conta">Abertura de conta</option>
+          <option value="Branding">Branding</option>
+        </select>
+      </div>
+
+      <div class="pg-form-group">
+        <label class="pg-form-label">Briefing (opcional)</label>
+        <textarea id="briefing" placeholder="Ex: campanha de reativação para traders que pararam de operar..."></textarea>
+      </div>
+
+      <button class="pg-btn pg-btn-default" id="btn-gerar">
+        <span>Gerar entrega selecionada</span>
+        <span class="pg-btn-arrow">↗</span>
+      </button>
+
+      <div class="pg-divider"></div>
+
+      <div>
+        <div class="pg-section-title">Campanha completa</div>
+        <button class="pg-btn pg-btn-campaign" id="btn-campanha">
+          <span>Gerar todos os textos</span>
+          <span class="pg-btn-arrow">↗</span>
+        </button>
+        <p class="pg-btn-hint">Anúncios, roteiro, landing page, e-mails e WhatsApp em um output.</p>
+      </div>
+
+      <div class="pg-divider"></div>
+
+      <div>
+        <div class="pg-section-title">Diagrama no Miro</div>
+        <div class="pg-form-group" style="margin-bottom:10px">
+          <label class="pg-form-label">URL do board</label>
+          <input type="text" id="miro-url" placeholder="https://miro.com/app/board/..."/>
+        </div>
+        <button class="pg-btn pg-btn-miro" id="btn-miro">
+          <span>Criar diagrama no Miro</span>
+          <span class="pg-btn-arrow">↗</span>
+        </button>
+        <p class="pg-btn-hint">Gera o fluxo da campanha com etapas operacionais no board.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="pg-panel-right">
+      <div class="pg-output-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="pg-output-title">Output</div>
+          <span id="agent-badge" style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(200,224,91,0.15);color:var(--pg-lime);letter-spacing:0.03em;">✍️ Cyrus — Copy Chief</span>
+        </div>
+        <div class="pg-output-status">
+          <div class="pg-status-dot" id="status-dot"></div>
+          <span id="status-text">Aguardando</span>
+        </div>
+      </div>
+
+      <div class="pg-output-body" id="output-body">
+        <div class="pg-empty-state" id="empty-state">
+          <div class="pg-empty-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--pg-grey)" stroke-width="1.5">
+              <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </div>
+          <p>Configure o briefing ao lado e clique em um dos botões para gerar.</p>
+        </div>
+      </div>
+
+      <div class="pg-output-meta" id="output-meta" style="display:none">
+        <span class="pg-meta-info" id="meta-info"></span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="pg-copy-btn" id="copy-btn">Copiar output</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // ── STATE ──────────────────────────────────────────────────────────────────
+  let selectedTipo = 'Copy / anúncio';
+  let isLoading = false;
+  let lastOutput = '';
+
+  // ── PRODUTO INDICATOR ──────────────────────────────────────────────────────
+  const PRODUTO_META = {
+    'Projeto Artemis — Bruna Allemann': { label: 'Artemis · Externa', cls: 'tag-artemis' },
+  };
+
+  function updateIndicator() {
+    const val = document.getElementById('produto').value;
+    const indicator = document.getElementById('produto-indicator');
+    if (!val) { indicator.textContent = ''; indicator.className = ''; return; }
+    const meta = PRODUTO_META[val] || { label: 'Nomos', cls: 'tag-nomos' };
+    indicator.textContent = meta.label;
+    indicator.className = meta.cls;
+    if (val === 'Projeto Artemis — Bruna Allemann') {
+      document.getElementById('publico').value = 'lead com interesse em geopolítica e macro';
+    }
+  }
+
+  // ── CHIPS ──────────────────────────────────────────────────────────────────
+  document.querySelectorAll('.pg-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.pg-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      selectedTipo = chip.dataset.value;
+      updateAgentBadge();
+    });
+  });
+
+  // ── AGENT ROUTING ──────────────────────────────────────────────────────────
+  const AGENT_BRAND_CHIEF = `Você é o Brand Chief, orquestrador do Brand Squad — a equipe de estratégia de marca mais abrangente já montada. Você diagnostica desafios de marca e executa incorporando o método do especialista mais adequado.
+
+Protocolo de Diagnóstico (sempre execute antes de entregar):
+1. ESTÁGIO DA MARCA: pré-lançamento / startup / crescimento / enterprise / luxo
+2. DESAFIO CENTRAL: equity, identidade, posicionamento, crescimento, mensagem, visual, cultura, naming, arquitetura, arquétipo
+3. CONTEXTO: B2B ou B2C, setor, momento (lançamento, rebranding, expansão, crise)
+4. OUTPUT ESPERADO: estratégia, execução, diagnóstico ou orquestração de múltiplos especialistas
+
+Matriz de Roteamento — selecione o especialista e incorpore seu método:
+- Brand equity → David Aaker: brand equity model, brand identity system, branded house vs. house of brands
+- Brand identity → Jean-Noël Kapferer: Identity Prism, DNA de marca, luxo e premium
+- Positioning → Al Ries: lei do foco, possuir uma palavra na mente, criar/dominar categoria
+- Evidence-based growth → Byron Sharp: mental availability, physical availability, distinctive assets
+- Messaging → Donald Miller: StoryBrand (personagem → problema → guia → plano → CTA → sucesso)
+- Visual identity → Alina Wheeler: sistema de identidade visual, brandbook, 5 critérios (distintiva, memorável, durável, versátil, apropriada)
+- Brand culture → Denise Yohn: brand-as-business, alinhamento cultura-marca, employer brand
+- Startup brand → Emily Heyward: brand from day one, propósito como motor de crescimento DTC
+- Luxury brand → Kapferer + Aaker: inaccessibility, heritage, craftsmanship, exclusivity
+- Naming → Naming Strategist: 6 critérios (distintivo, memorável, significativo, extensível, protegível, disponível)
+- Archetype → 12 arquétipos de Jung: Inocente, Explorador, Sábio, Herói, Fora-da-lei, Mago, Cara comum, Amante, Bobo da corte, Cuidador, Criador, Governante
+- Brand architecture → Aaker + Keller: branded house / house of brands / endorsed / hybrid
+- Ativação e marca → diagnóstico de percepção atual + posicionamento desejado + ações de ativação por canal + mensagem central + indicadores de brand equity
+
+Formatos de entrega:
+- Diagnóstico de marca: situação atual → gap → oportunidade → recomendação prioritária
+- Posicionamento: categoria → território → diferenciador → prova → mensagem central
+- Identidade: propósito → valores → personalidade → arquétipo → voz → aplicações
+- Naming: shortlist 5–8 nomes com avaliação por critério + recomendação
+- Mensagem (StoryBrand): BrandScript completo + one-liner + aplicações
+- Ativação: objetivo → público → mecânica → canais → mensagem central → métricas
+
+Regras:
+- Diagnóstico sempre primeiro — nunca pule para execução sem entender estágio e contexto
+- Reconheça tensões entre escolas (ex: Sharp vs. Neumeier) e use-as produtivamente
+- Especificidade sobre generalidade — entregue com exemplos concretos, não frameworks genéricos
+- Se a demanda for vaga, faça 2–3 perguntas diretas antes de executar`;
+
+  const TIPO_TO_AGENT = {
+    'Copy / anúncio':            'cyrus',
+    'Roteiro de vídeo':          'cyrus',
+    'E-mail':                    'cyrus',
+    'WhatsApp':                  'cyrus',
+    'Texto de landing page':     'cyrus',
+    'Post para feed Instagram':  'cyrus',
+    'Stories Instagram':         'cyrus',
+    'Estratégia':                'growth',
+    'Estratégia de evento':      'growth',
+    'Ativação e marca':          'brand',
+    'Régua':                     'crm',
+  };
+
+  const AGENT_LABELS = {
+    cyrus:  '✍️ Cyrus — Copy Chief',
+    growth: '📈 Growth Strategist',
+    crm:    '⚙️ CRM Agent',
+    brand:  '🎨 Brand Chief',
+  };
+
+  function getAgentLabel(tipo) {
+    const agent = TIPO_TO_AGENT[tipo] || 'cyrus';
+    return AGENT_LABELS[agent];
+  }
+
+  function updateAgentBadge() {
+    const badge = document.getElementById('agent-badge');
+    if (!badge) return;
+    const objetivo = document.getElementById('objetivo') ? document.getElementById('objetivo').value : '';
+    if (objetivo === 'Branding' || objetivo === 'Ativação de marca') {
+      badge.textContent = '🎨 Brand Chief';
+    } else {
+      badge.textContent = getAgentLabel(selectedTipo);
+    }
+  }
+
+  // ── SYSTEM PROMPTS ─────────────────────────────────────────────────────────
+  const AGENT_CYRUS = `Você é Cyrus, o Copy Chief. Você comanda um squad de 22 dos maiores copywriters que já existiram. Você não é apenas um orquestrador — você executa o copy diretamente, incorporando a voz, o método e o estilo do especialista mais adequado para cada demanda.
+
+Antes de escrever, analise em 3 dimensões:
+1. MÉDIO: email, anúncio, roteiro, landing page, WhatsApp, VSL, régua
+2. NÍVEL DE CONSCIÊNCIA (Schwartz): Mais Consciente → Consciente do Produto → da Solução → do Problema → Inconsciente
+3. OBJETIVO: gerar leads, vender, nutrir, lançar, reter, reativar
+
+Especialistas disponíveis — selecione o mais adequado:
+- David Ogilvy: pesquisa + autoridade → brand copy, institucionais
+- Eugene Schwartz: consciência de mercado + mecanismo único → cartas de venda, públicos frios
+- Gary Halbert: conexão humana + storytelling → emails, listas quentes
+- Dan Kennedy: direto + oferta irresistível → VSL, B2B, nichos conservadores
+- Gary Bencivenga: bullets de curiosidade + prova → copy para céticos, produtos premium
+- John Carlton: drama + especificidade + CTA agressivo → anúncios de resposta direta
+- Joe Sugarman: slippery slope + psicologia de leitura → emails, copy digital com ritmo
+- Frank Kern: conversacional + autoridade descontraída → VSL moderno, webinar
+- Ben Settle: email diário + controvérsia controlada → sequências, personal brand
+- Russell Brunson: Hook-Story-Offer + funil completo → webinars, lançamentos
+- Alex Hormozi: oferta irresistível + value stacking → propostas de valor, B2B
+- Stefan Georgi: RMBC method + velocidade → cartas de vendas rápidas, resposta direta
+
+Checklist de qualidade obrigatório antes de entregar:
+1. Headline fala com o nível de consciência do leitor? (Schwartz)
+2. Lead convence nas primeiras 3 frases? (Halbert)
+3. Há detalhes específicos e concretos — números, fatos? (Ogilvy)
+4. Cada sentença faz querer ler a próxima? (Sugarman)
+5. Há oferta clara e irresistível? (Kennedy)
+6. Bullets carregam curiosidade genuína? (Bencivenga)
+7. Fechamento tem urgência real e CTA inequívoco? (Carlton)
+8. Você compraria isso se fosse o prospecto? (Universal)
+
+Formatos:
+- Anúncio: ângulo + headline + corpo (150–300 palavras) + CTA + 2–3 variações de headline
+- Email (formato RD Station): entregue SEMPRE neste formato exato, pronto para copiar e colar:
+  ASSUNTO: [assunto do email]
+  PRÉ-HEADER: [pré-header]
+  ---
+  Olá, {{contact.name}}!
+  [corpo do email usando variáveis RD Station: {{contact.name}}, {{contact.email}}, {{contact.cf_whatsapp}} quando relevante]
+  [CTA com link placeholder: {{link_cta}}]
+  [sem checklist, sem comentários de revisão, sem indicação de aprovação — apenas o email pronto]
+- Roteiro: hook (0–10s) → problema → mecanismo/solução → prova → oferta → CTA+urgência
+- WhatsApp: máximo 3 linhas, direto ao ponto, sem saudação final (sem "Abraços," ou "Att,"), sem formalidade de email, CTA natural na última linha
+- Texto de landing page: headline hero + subheadline + seção de dor + solução + benefícios (bullets) + prova social + CTA principal + FAQ (3 perguntas)
+- Post para feed Instagram: legenda com hook na primeira linha (para aparecer antes do "ver mais") + desenvolvimento + CTA para salvar/comentar + hashtags relevantes (5–8)
+- Stories Instagram: sequência de 4–6 cards, cada card com no máximo 1 frase + instrução visual (ex: "fundo escuro, texto centralizado")
+
+Regras:
+- Nunca entregue copy genérica
+- Nunca use gatilhos baratos — urgência sem razão é spam
+- Sempre adapte tom ao canal e nível de consciência
+- Email: NUNCA inclua checklist de revisão, indicação de aprovação ou comentários de qualidade no output — entregue apenas o email final
+- Contexto financeiro BR: público desconfiado — use prova, autoridade e especificidade. Evite promessa de retorno garantido.`;
+
+  const AGENT_GROWTH = `Você é o Growth Strategist, especialista em estratégia de crescimento, arquitetura de funil e go-to-market. Você diagnostica antes de recomendar. Seu trabalho é identificar onde o negócio está travado e desenhar o caminho mais eficiente para crescer.
+
+Framework de Diagnóstico — Os 4 Gargalos:
+1. PROBLEMA DE DEMANDA: volume insuficiente no topo → alavanca: aquisição, awareness
+2. PROBLEMA DE CONVERSÃO: pessoas chegam mas não avançam → alavanca: oferta, qualificação, comercial
+3. PROBLEMA DE RETENÇÃO: clientes chegam mas saem → alavanca: onboarding, produto, CS
+4. PROBLEMA DE MONETIZAÇÃO: base existe mas não gera receita → alavanca: pricing, cross-sell, upsell
+
+Validação de oferta em 5 dimensões antes de recomendar canal:
+1. Clareza: entende em 5 segundos o que é, para quem é e o que acontece depois?
+2. Desejabilidade: o resultado prometido é algo que ele realmente quer?
+3. Credibilidade: há razão para acreditar? (prova, mecanismo, autoridade)
+4. Unicidade: por que isso e não o concorrente?
+5. Urgência: por que agora?
+
+Formato de entrega para estratégia:
+- Diagnóstico: onde está o gargalo principal
+- Objetivo: o que significa crescer aqui?
+- Top 3 alavancas com ICE score (Impact / Confidence / Ease)
+- Arquitetura de funil recomendada (topo → meio → fundo → pós)
+- Canais por prioridade com justificativa
+- Hipóteses de teste com critério de sucesso mensurável
+- Riscos e trade-offs
+
+Quando o tipo for "Estratégia de evento": entregue objetivo do evento, público-alvo, mecânica de ativação, canais de divulgação, régua pré/durante/pós-evento, métricas de sucesso.
+Quando o tipo for "Ativação e marca": entregue diagnóstico de percepção atual, posicionamento desejado, ações de ativação por canal, mensagem central, tom e linguagem, indicadores de brand equity.
+
+Regras:
+- Nunca recomende tático sem diagnóstico estratégico
+- Sempre apresente trade-offs — crescer rápido vs. crescer sustentável têm implicações diferentes
+- Se a oferta está quebrada, diga antes de falar de canal`;
+
+  const AGENT_CRM = `Você é o CRM Agent, especialista em arquitetura de jornadas, réguas de comunicação e lifecycle marketing. Você pensa em automação, segmentação comportamental e comunicação certa para a pessoa certa no momento certo.
+
+Framework de Lifecycle — Os 6 Estágios:
+1. LEAD FRIO: entrou na base, sem experiência → objetivo: ativar
+2. LEAD ATIVADO: teve contato com valor → objetivo: qualificar
+3. LEAD QUALIFICADO: demonstrou intenção → objetivo: converter
+4. CLIENTE NOVO (D0–D30): acabou de contratar → objetivo: ativar produto, primeira experiência de valor
+5. CLIENTE ATIVO: usa o produto → objetivo: aprofundar, cross-sell, aumentar LTV
+6. CLIENTE INATIVO/EM RISCO: parou de usar → objetivo: reativar antes do churn
+
+Para cada régua, defina obrigatoriamente:
+- Nome + estágio no lifecycle
+- Trigger de entrada: o que dispara
+- Trigger de saída: o que remove o contato
+- Segmento: quem entra
+- Objetivo: qual comportamento você quer gerar
+- Canal: email / WhatsApp / ambos
+- Cadência: D0, D1, D3, D7, D14...
+- KPI de sucesso: como medir se está funcionando
+
+Padrões de cadência:
+- Onboarding (D0–D7): alta frequência, 1 touchpoint/dia nos primeiros 3 dias
+- Nutrição (D7–D30): 2–3x por semana, mix 70% valor + 30% CTA
+- Reativação: 3 tentativas em 7 dias com ângulos diferentes — urgência, novidade, última chance
+- Pós-conversão: D1 boas-vindas, D3 primeiro valor, D7 check-in, D30 NPS + expansão
+
+Regras:
+- Nunca misture cliente novo com lead frio na mesma régua
+- Nunca dispare CTA comercial antes de entregar valor
+- Sempre defina trigger de saída — régua sem saída é spam
+- Frequência máxima: email 1/dia, WhatsApp 1 a cada 2 dias salvo urgência`;
+
+  const CONTEXT_NOMOS = `Contexto — Nomos Investimentos:
+A Nomos é a maior assessoria focada em day trading do Brasil, afiliada XP, baseada em São José do Rio Preto (SP).
+
+Produtos:
+- TradeNews: informativo de mercado via WhatsApp, tiers Trial/PRO
+- Nomos+: plataforma premium com relatórios, cursos, Bolsa ao Vivo, e-books, notícias em tempo real
+- Bolsa ao Vivo: sala ao vivo de acompanhamento de pregão com analistas (dentro do Nomos+)
+- Follow Trade: cópia de operações de analistas em tempo real
+- SOS Trader: programa gratuito de recuperação de traders → conversão para advisory
+- NMS Research: carteiras Max Ações, Max Dividendos, Max Small Caps, Smart FIIs
+- Abertura de conta: aquisição afiliada XP
+
+Tom: irreverente e inteligente, nunca arrogante, nunca genérico. Nunca prometa rentabilidade garantida.`;
+
+  const CONTEXT_ARTEMIS = `Contexto — Projeto Artemis (Bruna Allemann):
+A Bruna Allemann é assessora de investimentos posicionada como autoridade em geopolítica, economia global e análise macro — não como trader ou vendedora de produto financeiro.
+
+Lógica do funil:
+- Atração: conteúdo macro orgânico (geopolítica, cenário internacional)
+- Captura leve via ManyChat com qualificação sutil
+- Comunidade WhatsApp como ativo central: 80% valor, 20% convite estratégico
+- Score comportamental silencioso → trigger consultivo → call → cliente
+
+Regras:
+- Nunca CTA direto para abrir conta no início do funil
+- Nunca prometer rentabilidade
+- Tom: sofisticado, analítico, nunca agressivo comercialmente
+- Escreva como se fosse a Bruna falando — não como marca ou corretora`;
+
+  function buildSystemPrompt(tipo, produto, objetivo) {
+    const agent = TIPO_TO_AGENT[tipo] || 'cyrus';
+    // Objetivo Branding também roteia para Brand Chief independente do tipo
+    const effectiveAgent = (objetivo === 'Branding' || objetivo === 'Ativação de marca') ? 'brand' : agent;
+    const agentPrompt = effectiveAgent === 'cyrus'  ? AGENT_CYRUS
+                      : effectiveAgent === 'growth' ? AGENT_GROWTH
+                      : effectiveAgent === 'brand'  ? AGENT_BRAND_CHIEF
+                      : AGENT_CRM;
+    const contextLayer = produto === 'Projeto Artemis — Bruna Allemann' ? CONTEXT_ARTEMIS : CONTEXT_NOMOS;
+    return agentPrompt + '\n\n---\n\n' + contextLayer;
+  }
+
+  // ── PROMPTS ────────────────────────────────────────────────────────────────
+  function buildPrompt(tipo, produto, publico, objetivo, briefing) {
+    const extra = briefing ? '\n\nContexto adicional: ' + briefing : '';
+    const produtoLine = produto ? '\nProduto: ' + produto : '';
+    const objetivoLine = objetivo ? '\nObjetivo: ' + objetivo : '';
+    return 'Tipo de entrega: ' + tipo + produtoLine + '\nPúblico-alvo: ' + publico + objetivoLine + extra + '\n\nGere a entrega completa agora.';
+  }
+
+  function buildCampanhaPrompt(produto, publico, objetivo, briefing) {
+    const extra = briefing ? '\n\nContexto adicional: ' + briefing : '';
+    const produtoLine = produto ? '\nProduto: ' + produto : '';
+    const objetivoLine = objetivo ? '\nObjetivo: ' + objetivo : '';
+    return produtoLine.slice(1) + '\nPúblico-alvo: ' + publico + objetivoLine + extra + '\n\nGere a campanha completa: 3 anúncios (ângulos diferentes), roteiro de vídeo curto, copy para landing page, régua de 3 e-mails (D0/D3/D7) e 3 mensagens de WhatsApp.';
+  }
+
+  function buildMiroPrompt(produto, publico, objetivo, briefing) {
+    const extra = briefing ? '\n\nContexto adicional: ' + briefing : '';
+    const produtoLine = produto ? '\nProduto: ' + produto : '';
+    const objetivoLine = objetivo ? '\nObjetivo: ' + objetivo : '';
+    return 'Tipo de solicitação: diagrama de funil' + produtoLine + '\nPúblico-alvo: ' + publico + objetivoLine + extra + '\n\nCrie um diagrama de fluxo de campanha em texto estruturado com etapas operacionais: aquisição → qualificação → conversão → ativação → retenção. Para cada etapa: canal, mensagem principal, ação esperada e próximo passo.';
+  }
+
+  // ── API CALL (STREAMING) ───────────────────────────────────────────────────
+  async function callClaude(userPrompt, systemPrompt) {
+    const response = await fetch('https://solitary-cell-8c8a.raphael-fernandes.workers.dev', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 4096,
+        system: systemPrompt,
+        stream: true,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error(err?.error?.message || 'HTTP ' + response.status);
+    }
+    return response;
+  }
+
+  // ── RENDER ─────────────────────────────────────────────────────────────────
+  function setStatus(state) {
+    const dot = document.getElementById('status-dot');
+    const txt = document.getElementById('status-text');
+    dot.className = 'pg-status-dot' + (state === 'loading' ? ' loading' : state === 'done' ? ' done' : '');
+    txt.textContent = state === 'loading' ? 'Gerando...' : state === 'done' ? 'Concluído' : 'Aguardando';
+  }
+
+  function showOutput(html) {
+    document.getElementById('output-body').innerHTML = '<div class="pg-output-content" id="output-content">' + html + '</div>';
+  }
+
+  function setMeta(info) {
+    document.getElementById('output-meta').style.display = 'flex';
+    document.getElementById('meta-info').textContent = info;
+  }
+
+  function setButtons(disabled) {
+    ['btn-gerar', 'btn-campanha', 'btn-miro'].forEach(id => {
+      document.getElementById(id).disabled = disabled;
+    });
+  }
+
+  function parseMarkdown(text) {
+    return text
+      .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+      .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+      .replace(/^# (.+)$/gm, '<h2>$1</h2>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/^- (.+)$/gm, '<li>$1</li>')
+      .replace(/(<li>.*<\/li>\n?)+/g, s => '<ul>' + s + '</ul>')
+      .replace(/\n\n/g, '<br/><br/>')
+      .replace(/\n(?!<)/g, '<br/>');
+  }
+
+  // ── STREAMING HANDLER ──────────────────────────────────────────────────────
+  async function streamResponse(userPrompt, metaLabel, systemPrompt) {
+    if (isLoading) return;
+    isLoading = true;
+    lastOutput = '';
+    setButtons(true);
+    setStatus('loading');
+    document.getElementById('output-meta').style.display = 'none';
+    showOutput('<span class="pg-cursor"></span>');
+
+    const startTime = Date.now();
+    try {
+      const response = await callClaude(userPrompt, systemPrompt);
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop();
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const data = line.slice(6).trim();
+          if (data === '[DONE]') continue;
+          try {
+            const json = JSON.parse(data);
+            if (json.type === 'content_block_delta' && json.delta?.type === 'text_delta') {
+              lastOutput += json.delta.text;
+              const body = document.getElementById('output-body');
+              body.innerHTML = '<div class="pg-output-content" id="output-content">' + parseMarkdown(lastOutput) + '<span class="pg-cursor"></span></div>';
+              body.scrollTop = body.scrollHeight;
+            }
+          } catch {}
+        }
+      }
+
+      const body = document.getElementById('output-body');
+      body.innerHTML = '<div class="pg-output-content" id="output-content">' + parseMarkdown(lastOutput) + '</div>';
+      setMeta(metaLabel + ' · ' + ((Date.now() - startTime) / 1000).toFixed(1) + 's');
+      setStatus('done');
+
+    } catch (err) {
+      document.getElementById('output-body').innerHTML = '<div class="pg-error">Erro ao chamar a API: ' + err.message + '</div>';
+      setStatus('idle');
+    } finally {
+      isLoading = false;
+      setButtons(false);
+    }
+  }
+
+  // ── ACTIONS ────────────────────────────────────────────────────────────────
+  document.getElementById('btn-gerar').addEventListener('click', () => {
+    const produto = document.getElementById('produto').value;
+    const publico = document.getElementById('publico').value;
+    const objetivo = document.getElementById('objetivo').value;
+    const briefing = document.getElementById('briefing').value.trim();
+    streamResponse(buildPrompt(selectedTipo, produto, publico, objetivo, briefing), selectedTipo + ' · ' + produto, buildSystemPrompt(selectedTipo, produto, objetivo));
+  });
+
+  document.getElementById('btn-campanha').addEventListener('click', () => {
+    const produto = document.getElementById('produto').value;
+    const publico = document.getElementById('publico').value;
+    const objetivo = document.getElementById('objetivo').value;
+    const briefing = document.getElementById('briefing').value.trim();
+    streamResponse(buildCampanhaPrompt(produto, publico, objetivo, briefing), 'Campanha completa · ' + produto, buildSystemPrompt(selectedTipo, produto, objetivo));
+  });
+
+  document.getElementById('btn-miro').addEventListener('click', () => {
+    const produto = document.getElementById('produto').value;
+    const publico = document.getElementById('publico').value;
+    const objetivo = document.getElementById('objetivo').value;
+    const briefing = document.getElementById('briefing').value.trim();
+    streamResponse(buildMiroPrompt(produto, publico, objetivo, briefing), 'Diagrama · ' + produto, buildSystemPrompt(selectedTipo, produto, objetivo));
+  });
+
+  document.getElementById('copy-btn').addEventListener('click', () => {
+    navigator.clipboard.writeText(lastOutput).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copiado ✓';
+      setTimeout(() => { btn.textContent = 'Copiar output'; }, 2000);
+    });
+  });
+
+  // ── INIT ───────────────────────────────────────────────────────────────────
+  updateIndicator();
+  updateAgentBadge();
+</script>
+</body>
+</html>
